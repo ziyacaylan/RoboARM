@@ -43,3 +43,6 @@ expo-env.d.ts
 /ios
 /android
 dist-apk/
+
+# Claude Code ayarları
+.claude/
