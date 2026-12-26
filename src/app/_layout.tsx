@@ -1,24 +1,25 @@
-import { DarkTheme, Stack, ThemeProvider } from 'expo-router';
+import '@/global.css';
+
+import { NAV_THEME } from '@/lib/theme';
+import { ThemeProvider } from 'expo-router/react-navigation';
+import { PortalHost } from '@rn-primitives/portal';
+import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { useColorScheme } from 'nativewind';
 
-import { colors } from '@/lib/theme';
-import { RobotProvider } from '@/state/RobotContext';
-
-const theme = {
-  ...DarkTheme,
-  colors: { ...DarkTheme.colors, background: colors.bg, card: colors.card, primary: colors.accent, border: colors.cardBorder },
-};
+export {
+  // Catch any errors thrown by the Layout component.
+  ErrorBoundary,
+} from 'expo-router';
 
 export default function RootLayout() {
+  const { colorScheme } = useColorScheme();
+
   return (
-    <SafeAreaProvider>
-      <ThemeProvider value={theme}>
-        <RobotProvider>
-          <StatusBar style="light" />
-          <Stack screenOptions={{ headerShown: false }} />
-        </RobotProvider>
-      </ThemeProvider>
-    </SafeAreaProvider>
+    <ThemeProvider value={NAV_THEME[colorScheme ?? 'light']}>
+      <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
+      <Stack />
+      <PortalHost />
+    </ThemeProvider>
   );
 }
